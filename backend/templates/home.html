@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find your way through computing science with regional curriculum paths and clear topic guides.">
+  <title>CompSciTrail — Computing science, one step at a time</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">✳ CompSciTrail</a><nav aria-label="Main navigation"><a href="#regions">Choose your region</a><a href="#topics">Explore topics</a><a class="nav-cta" href="#regions">Get started <span aria-hidden="true">↗</span></a></nav></header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy"><div class="eyebrow"><span class="dot"></span> YOUR NEXT STEP STARTS HERE</div>
+        <h1>Computing makes sense <span>when you find your way.</span></h1>
+        <p class="lede">A friendly toolkit for learning computing science. Find the topics you need, follow your curriculum and keep moving forward.</p>
+        <div class="actions"><a class="button" href="#regions">Choose your region <span>→</span></a><a class="text-link" href="#topics">Browse all topics <span>↓</span></a></div>
+        <p class="hero-note"><b>✳</b> Clear explanations. Useful practice. Progress at your pace.</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="A learning trail connecting computing science topics">
+        <div class="sun"></div><div class="trail"></div>
+        <div class="art-card card-a"><span class="art-icon green">{ }</span><span><b>Write your first line</b><small>Programming</small></span><i>✓</i></div>
+        <div class="art-card card-b"><span class="art-icon orange">⌘</span><span><b>How computers think</b><small>Computer systems</small></span></div>
+        <div class="art-card card-c"><span class="art-icon lilac">◫</span><span><b>Make data make sense</b><small>Data &amp; representation</small></span></div>
+        <span class="pin">YOU ARE<br>HERE</span><span class="art-caption">A little progress adds up.</span>
+      </div>
+      <div class="hero-index"><span>01</span><i></i> A TOOLKIT FOR CURIOUS MINDS</div>
+    </section>
+
+    <section class="regions-section" id="regions"><div class="wrap">
+      <div class="section-head"><div><div class="eyebrow">START WITH WHAT YOU KNOW</div><h2>Choose your <em>curriculum.</em></h2></div><p>Find the learning routes and example courses for your part of the UK.</p></div>
+      <div class="region-grid">{% for region in regions %}<a class="region-card" href="/curriculum/?region={{ region.slug }}#courses"><span class="region-icon">{% if region.slug == 'england' %}✳{% elif region.slug == 'scotland' %}⌘{% elif region.slug == 'wales' %}◈{% else %}⌁{% endif %}</span><span><b>{{ region.name }}</b><small>{{ region.note }}</small></span><i>↗</i></a>{% endfor %}</div>
+      <p class="region-note"><span>✳</span> Not sure yet? Browse the topics first and choose a curriculum later.</p>
+    </div></section>
+
+    <section class="topics-section wrap" id="topics"><div class="section-head"><div><div class="eyebrow">PICK UP A THREAD</div><h2>Computing, <em>untangled.</em></h2></div><a class="text-link" href="/curriculum/">See curriculum courses <span>→</span></a></div>
+      <div class="topic-grid">{% for topic in topics %}<a class="topic-card" href="/curriculum/#courses"><div class="topic-top"><span>0{{ forloop.counter }} / 04</span><i>{{ topic.symbol }}</i></div><h3>{{ topic.title }}</h3><p>{{ topic.description }}</p><b>Explore topic <span>↗</span></b></a>{% endfor %}</div>
+    </section>
+    <section class="closing wrap"><span class="closing-mark">↗</span><div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Your next idea is <em>one click away.</em></h2></div><a class="button button-light" href="/curriculum/">Find your starting point <span>→</span></a></section>
+  </main>
+  <footer><a class="brand" href="/">✳ CompSciTrail</a><span>Computing science, one step at a time.</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

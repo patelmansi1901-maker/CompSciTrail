@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse computing science curriculum pathways and example courses by UK region.">
+  <title>Curriculum &amp; Courses | CompSciTrail</title>
+  <link rel="stylesheet" href="{% static 'css/curriculum.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">✳ CompSciTrail</a>
+    <nav aria-label="Main navigation"><a href="/">Home</a><a class="active" href="/curriculum/" aria-current="page">Curriculum</a><a href="#courses">Courses</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">YOUR LEARNING PATH, MADE CLEAR</div>
+      <h1>{% if selected_region %}{{ selected_region.name }} <em>curriculum.</em>{% else %}Find your <em>curriculum.</em>{% endif %}</h1>
+      <p>Choose a region to see computing science pathways and the courses available in that curriculum.</p>
+      <div class="intro-meta"><span class="spark">✳</span> A starting point for learners, families and teachers</div>
+    </section>
+    <section class="region-section" aria-labelledby="region-heading">
+      <div class="section-title"><div><div class="eyebrow">STEP 01 / REGION</div><h2 id="region-heading">Where are you <em>studying?</em></h2></div>
+        {% if selected_region %}<a class="reset-link" href="/curriculum/">View all regions ↗</a>{% endif %}
+      </div>
+      <div class="region-grid">{% for region in regions %}
+        <a class="region-card{% if selected_region.slug == region.slug %} selected{% endif %}" href="?region={{ region.slug }}#courses"{% if selected_region.slug == region.slug %} aria-current="true"{% endif %}>
+          <span class="region-symbol" aria-hidden="true">{% if region.slug == 'england' %}✳{% elif region.slug == 'scotland' %}⌘{% elif region.slug == 'wales' %}◈{% else %}⌁{% endif %}</span>
+          <span class="region-copy"><strong>{{ region.name }}</strong><small>{{ region.note }}</small></span><span class="card-arrow" aria-hidden="true">↗</span>
+        </a>{% endfor %}
+      </div>
+    </section>
+    <section class="courses-section" id="courses" aria-labelledby="courses-heading">
+      <div class="section-title"><div><div class="eyebrow">STEP 02 / COURSE LIST</div><h2 id="courses-heading">{% if selected_region %}Courses in {{ selected_region.name }}{% else %}Explore computing <em>courses.</em>{% endif %}</h2></div><span class="course-count">{{ courses|length }} EXAMPLE PATHWAYS</span></div>
+      <p class="section-lede">{% if selected_region %}Browse the example qualifications and learning routes for {{ selected_region.name }}.{% else %}Select a region above to narrow the list to your curriculum.{% endif %}</p>
+      <div class="course-grid">{% for course in courses %}
+        <article class="course-card"><div class="course-card-top"><span class="qualification">{{ course.qualification }}</span><span class="course-region">{{ course.region_name }}</span></div>
+          <div class="course-level">{{ course.level }} LEVEL</div><h3>{{ course.title }}</h3><p>{{ course.description }}</p>
+          <a class="course-link" href="?region={{ course.region }}#courses">View pathway <span aria-hidden="true">→</span></a>
+        </article>
+      {% empty %}<div class="empty-state"><strong>No example pathways yet.</strong><p>Choose another region or return to all regions.</p><a href="/curriculum/">View all regions →</a></div>{% endfor %}</div>
+      <p class="content-note"><span>Note</span> These course pathways are illustrative starter content. Qualification names, specifications, providers and links need client confirmation before publication.</p>
+    </section>
+    <section class="help-banner"><div class="help-icon" aria-hidden="true">?</div><div><div class="eyebrow">NOT SURE WHERE TO BEGIN?</div><h2>Start with a region, then follow your curiosity.</h2><p>You can change your region any time to compare learning pathways.</p></div><a href="#region-heading">Choose a region <span aria-hidden="true">↑</span></a></section>
+  </main>
+  <footer><a class="brand" href="/">✳ CompSciTrail</a><span>Computing science, one step at a time.</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

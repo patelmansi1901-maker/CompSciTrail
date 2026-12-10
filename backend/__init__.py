@@ -1,0 +1,1 @@
+"""CompSciTrail backend package."""
