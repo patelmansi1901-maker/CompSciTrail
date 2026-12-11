@@ -1,4 +1,4 @@
-"""Starter Django settings for the CompSciTrail API."""
+"""Django settings for the CompSciTrail website."""
 
 from pathlib import Path
 
@@ -16,6 +16,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "backend.apps.public_site",
     "backend.apps.curriculum",
+    "backend.apps.resource_library",
 ]
 
 MIDDLEWARE = [
@@ -42,7 +43,7 @@ TEMPLATES = [{
 }]
 WSGI_APPLICATION = "backend.config.wsgi.application"
 ASGI_APPLICATION = "backend.config.asgi.application"
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
+DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "backend" / "db.sqlite3"}}
 LANGUAGE_CODE = "en-us"
 TIME_ZONE = "UTC"
 USE_I18N = True

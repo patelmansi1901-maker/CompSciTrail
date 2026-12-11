@@ -1,0 +1,40 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse CompSciTrail computing science learning resources and guides.">
+  <title>Browse Resources | CompSciTrail</title>
+  <link rel="stylesheet" href="{% static 'css/resources.css' %}">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">✳ CompSciTrail</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/curriculum/">Curriculum</a><a class="active" href="{% url 'resources:browse' %}" aria-current="page">Resources</a></nav></header>
+  <main class="wrap">
+    <section class="page-intro"><div class="eyebrow">YOUR COMPUTING TOOLKIT</div><h1>Browse <em>resources.</em></h1><p>Find clear guides and learning materials to help you explore computing science.</p></section>
+    <section class="library" aria-labelledby="library-heading">
+      <div class="library-heading"><div><div class="eyebrow">THE RESOURCE LIBRARY</div><h2 id="library-heading">A good place to <em>start.</em></h2></div><span class="result-count">{{ resources|length }} RESOURCE{{ resources|length|pluralize|upper }}</span></div>
+      <form class="filters" action="{% url 'resources:browse' %}" method="get">
+        <label class="search-field"><span class="sr-only">Search resources</span><input type="search" name="q" value="{{ query }}" placeholder="Search by title, topic or keyword"></label>
+        <label class="type-field"><span class="sr-only">Filter by resource type</span><select name="type"><option value="">All resource types</option>{% for value, label in resource_types %}<option value="{{ value }}"{% if selected_type == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+        <button type="submit">Search <span aria-hidden="true">↗</span></button>
+        {% if query or selected_type %}<a class="clear-filter" href="{% url 'resources:browse' %}">Clear filters</a>{% endif %}
+      </form>
+      <div class="resource-grid">
+        {% for resource in resources %}
+          <article class="resource-card">
+            <div class="card-meta"><span class="type-badge">{{ resource.get_resource_type_display }}</span>{% if resource.is_demo %}<span class="demo-badge">Example</span>{% endif %}</div>
+            <div class="subject">{{ resource.subject }}{% if resource.level %}<span> · {{ resource.level }}</span>{% endif %}</div>
+            <h3><a href="{% url 'resources:detail' resource.slug %}">{{ resource.title }}</a></h3>
+            <p>{{ resource.summary }}</p>
+            <div class="card-footer">{% if resource.reading_time_minutes %}<span>{{ resource.reading_time_minutes }} min read</span>{% else %}<span>{{ resource.get_resource_type_display }}</span>{% endif %}<a href="{% url 'resources:detail' resource.slug %}">View resource <span aria-hidden="true">→</span></a></div>
+          </article>
+        {% empty %}
+          <div class="empty-state"><span class="empty-icon">⌕</span><h3>No resources found</h3><p>Try a different keyword or resource type, or clear your filters.</p><a href="{% url 'resources:browse' %}">Show all resources →</a></div>
+        {% endfor %}
+      </div>
+      {% if resources %}<p class="demo-note"><span>Note</span> Resources marked “Example” are starter content for review. Final library content and fields are subject to client confirmation.</p>{% endif %}
+    </section>
+  </main>
+  <footer><a class="brand" href="/">✳ CompSciTrail</a><span>Computing science, one step at a time.</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

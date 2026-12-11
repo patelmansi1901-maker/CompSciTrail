@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ resource.summary }}">
+  <title>{{ resource.title }} | CompSciTrail</title>
+  <link rel="stylesheet" href="{% static 'css/resources.css' %}">
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/">✳ CompSciTrail</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/curriculum/">Curriculum</a><a class="active" href="{% url 'resources:browse' %}" aria-current="page">Resources</a></nav></header>
+  <main class="wrap detail-wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="{% url 'resources:browse' %}">Resource library</a><span>›</span><span aria-current="page">{{ resource.title }}</span></nav>
+    <article class="resource-detail">
+      <div class="detail-meta"><span class="type-badge">{{ resource.get_resource_type_display }}</span>{% if resource.is_demo %}<span class="demo-badge">Example content</span>{% endif %}</div>
+      <p class="subject">{{ resource.subject }}{% if resource.level %}<span> · {{ resource.level }}</span>{% endif %}</p>
+      <h1>{{ resource.title }}</h1>
+      <p class="detail-summary">{{ resource.summary }}</p>
+      {% if resource.reading_time_minutes %}<p class="read-time">{{ resource.reading_time_minutes }} minute read</p>{% endif %}
+      {% if resource.is_demo %}<aside class="review-note"><strong>Example resource</strong><span>This starter content is here to demonstrate the library layout and needs review before final publication.</span></aside>{% endif %}
+      <div class="resource-content">{{ resource.content|linebreaks }}</div>
+      {% if resource.external_url %}<a class="external-link" href="{{ resource.external_url }}" target="_blank" rel="noopener noreferrer">Open linked resource <span aria-hidden="true">↗</span></a>{% endif %}
+    </article>
+    {% if related_resources %}<section class="related" aria-labelledby="related-heading"><div class="eyebrow">KEEP EXPLORING</div><h2 id="related-heading">More in {{ resource.subject }}</h2><div class="related-grid">{% for item in related_resources %}<a class="related-card" href="{% url 'resources:detail' item.slug %}"><span>{{ item.get_resource_type_display }}</span><strong>{{ item.title }}</strong><small>{{ item.summary }}</small><b>Read resource →</b></a>{% endfor %}</div></section>{% endif %}
+    <a class="back-link" href="{% url 'resources:browse' %}">← Back to all resources</a>
+  </main>
+  <footer><a class="brand" href="/">✳ CompSciTrail</a><span>Computing science, one step at a time.</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
